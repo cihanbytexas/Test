@@ -225,10 +225,13 @@
         .color-display { flex: 1; min-width: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg-light); padding: 30px; border-radius: 10px; text-align: center; }
         .selected-color-box { width: 150px; height: 150px; border-radius: 50%; background-color: #f8fafc; box-shadow: inset 0 0 20px rgba(0,0,0,0.1); margin-bottom: 20px; transition: background-color 0.4s ease; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
 
-        /* Brands */
-        .brands-container { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 40px; }
-        .brand-logo { font-size: 1.5rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 2px; transition: var(--transition); display: flex; align-items: center; gap: 10px; }
-        .brand-logo:hover { color: var(--primary-color); transform: scale(1.05); }
+        /* Brands - Premium Update */
+        .brands-container { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 50px; padding: 20px 0; }
+        .brand-logo { display: flex; flex-direction: column; align-items: center; gap: 15px; cursor: pointer; }
+        .brand-logo svg { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); filter: grayscale(100%) opacity(0.5); }
+        .brand-logo .brand-name { font-size: 1.1rem; font-weight: 800; color: #9ca3af; letter-spacing: 2px; transition: all 0.4s ease; text-transform: uppercase; }
+        .brand-logo:hover svg { filter: grayscale(0%) opacity(1); transform: translateY(-8px) scale(1.05); }
+        .brand-logo:hover .brand-name { color: var(--primary-color); transform: translateY(-2px); }
 
         /* Testimonials */
         .testimonial-card { background: var(--bg-white); padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); position: relative; }
@@ -493,18 +496,74 @@
         </div>
     </section>
 
-    <section id="brands" class="reveal">
+        <section id="brands" class="reveal bg-gray" style="border-top: 1px solid #eaeaea; border-bottom: 1px solid #eaeaea;">
         <div class="container">
             <h2 class="section-title">Resmi Bayiliklerimiz</h2>
             <div class="brands-container">
-                <div class="brand-logo"><i class="fa-solid fa-droplet"></i> FİLLİ BOYA</div>
-                <div class="brand-logo"><i class="fa-solid fa-certificate"></i> FAWORİ</div>
-                <div class="brand-logo"><i class="fa-solid fa-ring"></i> FIRAT BORU</div>
-                <div class="brand-logo"><i class="fa-solid fa-water"></i> KARE</div>
-                <div class="brand-logo"><i class="fa-solid fa-shield-check"></i> GÜVEN</div>
+                
+                <div class="brand-logo">
+                    <svg width="65" height="65" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="filliGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#1e3a8a" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M32 6C20 18 12 30 12 42C12 53.046 20.954 62 32 62C43.046 62 52 53.046 52 42C52 30 44 18 32 6Z" fill="url(#filliGrad)"/>
+                        <path d="M32 18C25 28 20 36 20 44C20 50.627 25.373 56 32 56C38.627 56 44 50.627 44 44C44 36 39 28 32 18Z" fill="#ffffff" opacity="0.2"/>
+                        <circle cx="26" cy="42" r="5" fill="#ffffff"/>
+                    </svg>
+                    <span class="brand-name">FİLLİ BOYA</span>
+                </div>
+
+                <div class="brand-logo">
+                    <svg width="65" height="65" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="faworiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ef4444" />
+                                <stop offset="100%" stop-color="#991b1b" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M32 4 L41 22 L61 25 L46 39 L50 59 L32 49 L14 59 L18 39 L3 25 L23 22 Z" fill="url(#faworiGrad)"/>
+                        <path d="M32 16 L37 27 L50 29 L40 38 L43 51 L32 44 L21 51 L24 38 L14 29 L27 27 Z" fill="#ffffff" opacity="0.3"/>
+                    </svg>
+                    <span class="brand-name">FAWORİ</span>
+                </div>
+
+                <div class="brand-logo">
+                    <svg width="65" height="65" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="firatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f59e0b" />
+                                <stop offset="100%" stop-color="#d97706" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M10 26 H34 A14 14 0 0 1 48 40 V60" fill="none" stroke="url(#firatGrad)" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M10 44 H20 A14 14 0 0 0 34 30 V10" fill="none" stroke="#1e3a8a" stroke-width="12" stroke-linecap="round"/>
+                    </svg>
+                    <span class="brand-name">FIRAT BORU</span>
+                </div>
+
+                <div class="brand-logo">
+                    <svg width="65" height="65" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="8" width="48" height="48" rx="8" fill="none" stroke="#3b82f6" stroke-width="6"/>
+                        <path d="M32 18 C24 26 18 32 18 40 C18 47.732 24.268 54 32 54 C39.732 54 46 47.732 46 40 C46 32 40 26 32 18 Z" fill="#1e3a8a"/>
+                    </svg>
+                    <span class="brand-name">KARE</span>
+                </div>
+
+                <div class="brand-logo">
+                    <svg width="65" height="65" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 4 L56 14 V34 C56 48 46 58 32 62 C18 58 8 48 8 34 V14 Z" fill="none" stroke="#10b981" stroke-width="6" stroke-linejoin="round"/>
+                        <path d="M20 34 L28 42 L44 24" fill="none" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="brand-name">GÜVEN</span>
+                </div>
+
             </div>
         </div>
     </section>
+
 
     <section id="testimonials" class="bg-gray reveal">
         <div class="container">
