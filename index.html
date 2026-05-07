@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Öz Yapı Market - Filli Boya, Fawori ve Fırat Boru bayiliği. Kare ve Güven batarya çeşitleri. Bilgisayarlı renk karışım makinesi ile istediğiniz renk boya anında hazırlanır.">
+    <meta name="keywords" content="Öz Yapı Market, Filli Boya, Fawori, Fırat Boru, Kare Batarya, Güven Batarya, boya makinesi, renk kataloğu, Mut nalbur,Öz Yapı,">
+    <title>Öz Yapı Market | Profesyonel Boya ve Tesisat Çözümleri</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f3f4f6;
+            --bg-white: #ffffff;
+            --transition: all 0.3s ease;
+            /* Modal Colors (Discord Style) */
+            --modal-bg: #111827;
+            --modal-card: #1f2937;
+            --modal-text: #f3f4f6;
+            --bot-bubble: #374151;
+            --user-bubble: #5865F2;
+        }
+
+        /* Reset & Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { color: var(--text-dark); line-height: 1.6; background-color: var(--bg-white); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Typography */
+        h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--primary-color); position: relative; padding-bottom: 1rem; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background-color: var(--secondary-color); border-radius: 2px; }
+
+        /* Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 80px 0; }
+        .bg-gray { background-color: var(--bg-light); }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 12px 28px; border-radius: 5px; font-weight: 600; cursor: pointer; transition: var(--transition); border: none; text-align: center; }
+        .btn-primary { background-color: var(--secondary-color); color: var(--bg-white); }
+        .btn-primary:hover { background-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--bg-white); color: var(--bg-white); }
+        .btn-outline:hover { background-color: var(--bg-white); color: var(--primary-color); transform: translateY(-2px); }
+
+        /* Navbar */
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; background-color: var(--bg-white); box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; transition: var(--transition); padding: 20px 0; }
+        .navbar.scrolled { padding: 10px 0; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--secondary-color); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 600; color: var(--text-dark); transition: var(--transition); position: relative; cursor: pointer; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--secondary-color); transition: var(--transition); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover { color: var(--secondary-color); }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-color); }
+
+        /* KARTELA MODAL (Discord Style) */
+        .kartela-modal, .chat-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--modal-card);
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--modal-text);
+            display: flex;
+            flex-direction: column;
+            animation: modalFade 0.3s ease;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-header h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .modal-header h2 i { color: #3b82f6; } 
+
+        .close-modal {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover { background: #ef4444; }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* CHAT BOT ÖZEL STİLLER */
+        .chat-container { display: flex; flex-direction: column; height: 400px; }
+        .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; padding-bottom: 15px; }
+        .msg { max-width: 80%; padding: 10px 15px; border-radius: 15px; font-size: 0.9rem; line-height: 1.4; }
+        .msg-bot { background: var(--bot-bubble); align-self: flex-start; border-bottom-left-radius: 2px; }
+        .msg-user { background: var(--user-bubble); align-self: flex-end; border-bottom-right-radius: 2px; }
+        .chat-input-area { display: flex; gap: 10px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .chat-input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 5px; padding: 10px; color: white; outline: none; }
+        .chat-send { background: var(--user-bubble); color: white; border: none; padding: 0 15px; border-radius: 5px; cursor: pointer; }
+
+        .kartela-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .color-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.7rem;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .color-item:hover { transform: translateY(-3px); border-color: var(--secondary-color); }
+
+        .swatch-preview {
+            width: 100%;
+            height: 60px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Search & Filter Styles */
+        .filter-btn.active {
+            background-color: var(--secondary-color) !important;
+            color: white !important;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(30, 58, 138, 0.8), rgba(31, 41, 55, 0.8)), url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80') center/cover no-repeat fixed;
+            display: flex; align-items: center; text-align: center; color: var(--bg-white); padding-top: 80px;
+        }
+
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero-title { font-size: 3.5rem; margin-bottom: 20px; animation: fadeInDown 1s ease; }
+        .hero-subtitle { font-size: 1.2rem; margin-bottom: 40px; color: #d1d5db; animation: fadeInUp 1s ease 0.3s; animation-fill-mode: both; }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; animation: fadeInUp 1s ease 0.6s; animation-fill-mode: both; }
+
+        /* About Section */
+        .about-content { display: flex; align-items: center; gap: 50px; }
+        .about-text { flex: 1; }
+        .about-text p { margin-bottom: 20px; color: var(--text-light); font-size: 1.1rem; }
+        .about-image { flex: 1; position: relative; }
+        .about-image img { width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .about-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px; }
+        .feature-item { display: flex; align-items: center; gap: 15px; }
+        .feature-icon { width: 50px; height: 50px; background-color: var(--bg-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--secondary-color); font-size: 1.5rem; }
+
+        /* Services & Products Cards Grid */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background-color: var(--bg-white); padding: 40px 30px; border-radius: 10px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: var(--transition); border: 1px solid #e5e7eb; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: var(--secondary-color); }
+        .card-icon { font-size: 3rem; color: var(--secondary-color); margin-bottom: 20px; }
+        .card h3 { margin-bottom: 15px; color: var(--primary-color); }
+        .card p { color: var(--text-light); }
+
+        /* Products Specific */
+        .product-card { padding: 0; overflow: hidden; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .product-img { width: 100%; height: 200px; object-fit: cover; transition: var(--transition); }
+        .product-card:hover .product-img { transform: scale(1.05); }
+        .product-info { padding: 25px; background: var(--bg-white); position: relative; }
+
+        /* Color Selection System */
+        .color-system { display: flex; flex-direction: column; align-items: center; background: var(--bg-white); padding: 40px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        .color-header { text-align: center; max-width: 600px; margin-bottom: 30px; }
+        .color-header p { color: var(--text-light); }
+        .interactive-palette { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; width: 100%; }
+        .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; min-width: 300px; max-width: 400px; }
+        .color-swatch { width: 100%; padding-bottom: 100%; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: var(--transition); position: relative; }
+        .color-swatch:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 10; }
+        .color-swatch.selected { border: 3px solid var(--text-dark); transform: scale(1.1); z-index: 20; }
+        .color-display { flex: 1; min-width: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg-light); padding: 30px; border-radius: 10px; text-align: center; }
+        .selected-color-box { width: 150px; height: 150px; border-radius: 50%; background-color: #f8fafc; box-shadow: inset 0 0 20px rgba(0,0,0,0.1); margin-bottom: 20px; transition: background-color 0.4s ease; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* Brands */
+        .brands-container { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 40px; }
+        .brand-logo { font-size: 1.5rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 2px; transition: var(--transition); display: flex; align-items: center; gap: 10px; }
+        .brand-logo:hover { color: var(--primary-color); transform: scale(1.05); }
+
+        /* Testimonials */
+        .testimonial-card { background: var(--bg-white); padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); position: relative; }
+        .quote-icon { position: absolute; top: 20px; right: 20px; font-size: 2rem; color: var(--bg-light); }
+        .stars { color: var(--accent-color); margin-bottom: 15px; }
+        .client-info { display: flex; align-items: center; gap: 15px; margin-top: 20px; }
+        .client-avatar { width: 50px; height: 50px; border-radius: 50%; background-color: var(--secondary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; }
+
+        /* Contact Section */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; background: var(--bg-white); padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .contact-info h3 { margin-bottom: 20px; color: var(--primary-color); }
+        .contact-list { margin-bottom: 30px; }
+        .contact-list li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+        .contact-list i { color: var(--secondary-color); font-size: 1.2rem; margin-top: 4px; }
+        .map-container { width: 100%; height: 100%; min-height: 300px; border-radius: 10px; overflow: hidden; }
+        .map-container iframe { width: 100%; height: 100%; border: none; }
+
+        /* Footer */
+        footer { background-color: var(--text-dark); color: white; padding: 60px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.2rem; color: var(--secondary-color); }
+        .footer-col p { color: #9ca3af; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #9ca3af; transition: var(--transition); }
+        .footer-links a:hover { color: white; padding-left: 5px; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .social-links a:hover { background-color: var(--secondary-color); transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #9ca3af; font-size: 0.9rem; }
+
+        /* Floating Action Buttons */
+        .chatbot-btn { position: fixed; bottom: 100px; right: 30px; background-color: #5865F2; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 5px 15px rgba(88, 101, 242, 0.4); z-index: 100; transition: var(--transition); border: none; cursor: pointer; }
+        .whatsapp-btn { position: fixed; bottom: 30px; right: 30px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); z-index: 100; transition: var(--transition); }
+        .chatbot-btn:hover, .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); }
+
+        /* Animations */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 991px) { .about-content, .contact-wrapper { flex-direction: column; grid-template-columns: 1fr; } .interactive-palette { flex-direction: column; } }
+        @media (max-width: 768px) { .nav-links { position: fixed; top: 70px; left: -100%; width: 100%; height: calc(100vh - 70px); background-color: var(--bg-white); flex-direction: column; align-items: center; justify-content: center; transition: var(--transition); } .nav-links.active { left: 0; } .mobile-menu-btn { display: block; } .hero-title { font-size: 2.5rem; } .hero-btns { flex-direction: column; } }
+    </style>
+</head>
+<body>
+
+    <div class="chat-modal" id="chat-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-robot"></i> Öz Yapı Asistan</h2>
+                <button class="close-modal" id="close-chat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="msg msg-bot">Merhaba! Ben Öz Yapı Market asistanı. Boya, tesisat veya bataryalarımız hakkında size nasıl yardımcı olabilirim?</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chat-input" placeholder="Mesajınızı yazın...">
+                        <button class="chat-send" id="chat-send"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="kartela-modal" id="kartela-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-palette"></i> Renk Kataloğu</h2>
+                <button class="close-modal" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="filter-container" style="margin-bottom: 20px;">
+                    <div style="position: relative; margin-bottom: 15px;">
+                        <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af;"></i>
+                        <input type="text" id="color-search" placeholder="Renk veya kod ara..." 
+                               style="width: 100%; padding: 10px 10px 10px 35px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; outline: none;">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="filter-btn active" data-type="all" style="flex: 1; padding: 8px; border-radius: 6px; border: none; cursor: pointer; background: rgba(255,255,255,0.05); color: white; font-size: 0.8rem; transition: 0.3s;">Tümü</button>
+                        <button class="filter-btn" data-type="ic" style="flex: 1; padding: 8px; border-radius: 6px; border: none; cursor: pointer; background: rgba(255,255,255,0.05); color: white; font-size: 0.8rem; transition: 0.3s;">İç Cephe</button>
+                        <button class="filter-btn" data-type="dis" style="flex: 1; padding: 8px; border-radius: 6px; border: none; cursor: pointer; background: rgba(255,255,255,0.05); color: white; font-size: 0.8rem; transition: 0.3s;">Dış Cephe</button>
+                    </div>
+                </div>
+                <div class="kartela-grid" id="modal-color-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-paint-roller"></i> Öz Yapı Market
+            </a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero">Ana Sayfa</a></li>
+                <li><a href="#about">Hakkımızda</a></li>
+                <li><a id="open-kartela-btn">Kartelalar</a></li> 
+                <li><a href="#services">Hizmetler</a></li>
+                <li><a href="#products">Ürünler</a></li>
+                <li><a href="#color-machine">Renk Makinesi</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">Kaliteli Markalar, Güçlü Yapılar</h1>
+            <p class="hero-subtitle">Filli Boya, Fawori ve Fırat Boru güvencesiyle; Kare ve Güven batarya çeşitlerini bilgisayarlı anında renk karışım teknolojisiyle buluşturuyoruz.</p>
+            <div class="hero-btns">
+                <a href="#services" class="btn btn-primary">Hizmetlerimizi İncele</a>
+                <a href="#contact" class="btn btn-outline">Bize Ulaşın</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="reveal">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80" alt="Öz Yapı Market Mağaza İçi">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title" style="text-align: left;">Hakkımızda</h2>
+                    <p><strong>Öz Yapı Market</strong> olarak, uzun yıllardır yapı, dekorasyon ve tesisat sektöründe güvenilir hizmet sunmaktayız. Amacımız, müşterilerimizin ihtiyaç duydukları en kaliteli malzemelere en uygun fiyatlarla ulaşmalarını sağlamaktır.</p>
+                    <p>Filli Boya ve Fawori'nin eşsiz renk dünyasından Fırat Boru'nun sağlam tesisat çözümlerine, Kare ve Güven bataryaların şıklığına kadar geniş bir ürün yelpazesiyle Mut'ta hizmetinizdeyiz.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-medal"></i></div>
+                            <div>
+                                <h4>Resmi Bayilik</h4>
+                                <span style="font-size: 0.9rem; color: var(--text-light);">Filli Boya & Fawori & Fırat</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                            <div>
+                                <h4>Hızlı Teslimat</h4>
+                                <span style="font-size: 0.9rem; color: var(--text-light);">Aynı gün sevkiyat</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-handshake"></i></div>
+                            <div>
+                                <h4>Güvenilirlik</h4>
+                                <span style="font-size: 0.9rem; color: var(--text-light);">%100 müşteri memnuniyeti</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+                            <div>
+                                <h4>Uygun Fiyat</h4>
+                                <span style="font-size: 0.9rem; color: var(--text-light);">Toptan ve perakende</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="bg-gray reveal">
+        <div class="container">
+            <h2 class="section-title">Hizmetlerimiz</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-fill-drip"></i></div>
+                    <h3>Bilgisayarlı Renk Karışımı</h3>
+                    <p>Filli Boya ve Fawori kataloglarından seçtiğiniz rengi, hassas makinelerimiz ile dakikalar içinde hazırlayalım.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-faucet"></i></div>
+                    <h3>Batarya & Armatür Seçimi</h3>
+                    <p>Kare ve Güven marka bataryalar ile banyo ve mutfaklarınıza modern, dayanıklı dokunuşlar katın.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-toolbox"></i></div>
+                    <h3>Tesisat Danışmanlığı</h3>
+                    <p>Fırat Boru ürünleri ile sızdırmaz ve uzun ömürlü tesisat projeleriniz için profesyonel malzeme tedariği.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="reveal">
+        <div class="container">
+            <h2 class="section-title">Ürün Kategorilerimiz</h2>
+            <div class="grid-container">
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80" alt="İç ve Dış Cephe Boyaları" class="product-img">
+                    <div class="product-info">
+                        <h3>Filli Boya & Fawori</h3>
+                        <p>Plastik, silikonlu boyalar ve binlerce renk seçeneği ile estetik çözümler.</p>
+                    </div>
+                </div>
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?auto=format&fit=crop&w=600&q=80" alt="Tesisat Malzemeleri" class="product-img">
+                    <div class="product-info">
+                        <h3>Fırat Boru Tesisat</h3>
+                        <p>PPRC boru, ek parçaları ve dayanıklı altyapı-üstyapı tesisat ürünleri.</p>
+                    </div>
+                </div>
+                <div class="card product-card">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Batarya ve Armatür" class="product-img">
+                    <div class="product-info">
+                        <h3>Kare & Güven Batarya</h3>
+                        <p>Aç-kapa bataryalar, mutfak armatürleri ve lüks banyo setleri.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="color-machine" class="bg-gray reveal">
+        <div class="container">
+            <h2 class="section-title">Siz Hayal Edin, Biz Karalım</h2>
+            
+            <div class="color-system">
+                <div class="color-header">
+                    <h3>Makineli Renk Seçim Sistemi</h3>
+                    <p>Filli Boya ve Fawori renk kartelalarından zevkinize uygun olanı seçin. Renk kodunu saniyeler içinde sıfır hata ile hazırlayıp teslim ediyoruz.</p>
+                </div>
+                
+                <div class="interactive-palette">
+                    <div class="palette-grid" id="palette">
+                        <div class="color-swatch" style="background-color: #f8fafc;" data-name="Buz Beyazı" data-hex="#f8fafc"></div>
+                        <div class="color-swatch" style="background-color: #f1f5f9;" data-name="Kırık Beyaz" data-hex="#f1f5f9"></div>
+                        <div class="color-swatch" style="background-color: #e2e8f0;" data-name="Açık Gri" data-hex="#e2e8f0"></div>
+                        <div class="color-swatch" style="background-color: #94a3b8;" data-name="Gümüş Gri" data-hex="#94a3b8"></div>
+                        
+                        <div class="color-swatch" style="background-color: #dbeafe;" data-name="Buz Mavisi" data-hex="#dbeafe"></div>
+                        <div class="color-swatch" style="background-color: #93c5fd;" data-name="Gök Mavisi" data-hex="#93c5fd"></div>
+                        <div class="color-swatch" style="background-color: #3b82f6;" data-name="Okyanus" data-hex="#3b82f6"></div>
+                        <div class="color-swatch" style="background-color: #1e3a8a;" data-name="Lacivert" data-hex="#1e3a8a"></div>
+                        
+                        <div class="color-swatch" style="background-color: #fce7f3;" data-name="Pudra Pembe" data-hex="#fce7f3"></div>
+                        <div class="color-swatch" style="background-color: #fca5a5;" data-name="Somon" data-hex="#fca5a5"></div>
+                        <div class="color-swatch" style="background-color: #ef4444;" data-name="Kiremit" data-hex="#ef4444"></div>
+                        <div class="color-swatch" style="background-color: #991b1b;" data-name="Bordo" data-hex="#991b1b"></div>
+                        
+                        <div class="color-swatch" style="background-color: #fef3c7;" data-name="Krem" data-hex="#fef3c7"></div>
+                        <div class="color-swatch" style="background-color: #fde047;" data-name="Güneş Sarısı" data-hex="#fde047"></div>
+                        <div class="color-swatch" style="background-color: #d97706;" data-name="Hardal" data-hex="#d97706"></div>
+                        <div class="color-swatch" style="background-color: #451a03;" data-name="Kahve" data-hex="#451a03"></div>
+                    </div>
+
+                    <div class="color-display">
+                        <div class="selected-color-box" id="selected-color-box"></div>
+                        <h3 id="selected-color-name">Buz Beyazı</h3>
+                        <p id="selected-color-hex" style="color: var(--text-light); margin-bottom: 15px;">#f8fafc</p>
+                        <a href="https://wa.me/905538730344?text=Merhaba%2C%20renk%20sipari%C5%9Fi%20vermek%20istiyorum." class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Bu Rengi Sipariş Ver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="brands" class="reveal">
+        <div class="container">
+            <h2 class="section-title">Resmi Bayiliklerimiz</h2>
+            <div class="brands-container">
+                <div class="brand-logo"><i class="fa-solid fa-droplet"></i> FİLLİ BOYA</div>
+                <div class="brand-logo"><i class="fa-solid fa-certificate"></i> FAWORİ</div>
+                <div class="brand-logo"><i class="fa-solid fa-ring"></i> FIRAT BORU</div>
+                <div class="brand-logo"><i class="fa-solid fa-water"></i> KARE</div>
+                <div class="brand-logo"><i class="fa-solid fa-shield-check"></i> GÜVEN</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="bg-gray reveal">
+        <div class="container">
+            <h2 class="section-title">Müşterilerimiz Ne Diyor?</h2>
+            <div class="grid-container">
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-right quote-icon"></i>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Fırat Boru tesisat malzemeleri ve Filli boya aldım. Renk makinesinde tam istediğimiz tonu buldular. İlgi ve alaka harika."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">A</div>
+                        <div>
+                            <h4>Ahmet Yılmaz</h4>
+                            <span style="font-size: 0.8rem; color: var(--text-light);">Ev Sahibi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fa-solid fa-quote-right quote-icon"></i>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Kare ve Güven batarya modelleri gerçekten çok kaliteli. Tesisat işlerimde her zaman Öz Yapı Market'i tercih ediyorum."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">M</div>
+                        <div>
+                            <h4>Mustafa Usta</h4>
+                            <span style="font-size: 0.8rem; color: var(--text-light);">Dekorasyon Ustası</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <div class="container">
+            <h2 class="section-title">İletişim</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Bize Ulaşın</h3>
+                    <p style="margin-bottom: 20px; color: var(--text-light);">Boya fiyatları, Fırat Boru tesisat çözümleri veya batarya modellerimiz hakkında bilgi almak için bizimle iletişime geçebilirsiniz.</p>
+                    
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <strong>Adres:</strong><br>
+                                Pınarbaşı, Gazi İlkokulu Cd. 3/D, 33600 Mut/Mersin
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <strong>Telefon:</strong><br>
+                                <a href="tel:+905538730344">+90 553 873 03 44</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <strong>E-posta:</strong><br>
+                                <a href="mailto:enka1733yapimarket@gmail.com">enka1733yapimarket@gmail.com</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <strong>Çalışma Saatleri:</strong><br>
+                                Pazartesi - Cumartesi: 08:00 - 19:30<br>
+                                Pazar: Kapalı
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <a href="https://wa.me/905538730344?text=Merhaba%2C%20boya%20ve%20tesisat%20fiyatlar%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn btn-primary">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp'tan Yazın
+                    </a>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3224.288926207865!2d33.4383303!3d36.645779!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d96cd34226557b%3A0xd3cb914c839737fa!2sMarshall%20-%20Keskin%20Yap%C4%B1%20Market!5e0!3m2!1str!2str!4v1715000000000!5m2!1str!2str" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="color: white; margin-bottom: 20px;">
+                        <i class="fa-solid fa-paint-roller" style="color: var(--secondary-color);"></i> Öz Yapı Market
+                    </a>
+                    <p>Kaliteli Filli Boya, Fawori, Fırat Boru tesisat ürünleri ve Kare/Güven bataryalar ile evinize değer katıyoruz.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Hızlı Linkler</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Ana Sayfa</a></li>
+                        <li><a href="#about">Hakkımızda</a></li>
+                        <li><a href="#products">Ürünlerimiz</a></li>
+                        <li><a href="#color-machine">Renk Seçimi</a></li>
+                        <li><a href="#contact">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Bayiliklerimiz</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Filli Boya</a></li>
+                        <li><a href="#">Fawori</a></li>
+                        <li><a href="#">Fırat Boru</a></li>
+                        <li><a href="#">Kare Batarya</a></li>
+                        <li><a href="#">Güven Batarya</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 Öz Yapı Market. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="chatbot-btn" id="open-chatbot" aria-label="Asistan">
+        <i class="fa-solid fa-comments"></i>
+    </button>
+
+    <a href="https://wa.me/905538730344?text=Merhaba%2C%20boya%20fiyatlar%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." class="whatsapp-btn" target="_blank" aria-label="WhatsApp İletişim">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+    // --- CHATBOT MANTIĞI ---
+    const openChatBtn = document.getElementById('open-chatbot');
+    const chatModal = document.getElementById('chat-modal');
+    const closeChatBtn = document.getElementById('close-chat');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+    const chatMessages = document.getElementById('chat-messages');
+
+    openChatBtn.onclick = () => chatModal.style.display = 'flex';
+    closeChatBtn.onclick = () => chatModal.style.display = 'none';
+
+    const addMessage = (text, type) => {
+        const div = document.createElement('div');
+        div.className = `msg msg-${type}`;
+        div.textContent = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+
+    const handleSend = async () => {
+        const val = chatInput.value.trim();
+        if (!val) return;
+        addMessage(val, 'user');
+        chatInput.value = '';
+        const typingDiv = document.createElement('div');
+        typingDiv.className = "msg msg-bot";
+        typingDiv.textContent = "Yazıyor...";
+        chatMessages.appendChild(typingDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+            const res = await fetch("/api/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username: "Cihan Yıldız", message: val })
+            });
+            if (!res.ok) throw new Error('API Hatası');
+            const data = await res.json();
+            typingDiv.remove();
+            addMessage(data.reply || "Cevap alınamadı", 'bot');
+        } catch (e) {
+            typingDiv.remove();
+            addMessage("Bağlantı hatası oluştu, lütfen tekrar deneyin.", 'bot');
+        }
+    };
+    chatSend.onclick = handleSend;
+    chatInput.onkeypress = (e) => { if(e.key === 'Enter') handleSend(); };
+
+    // --- KARTELA & FİLTRELEME MANTIĞI ---
+    const colorList = [
+        { name: 'WIND_15', hex: '#e2e8f0', type: 'ic' },
+        { name: 'LILAC_130', hex: '#d8b4fe', type: 'ic' },
+        { name: 'FOREST_50', hex: '#166534', type: 'dis' },
+        { name: 'DAISY_85', hex: '#fef08a', type: 'ic' },
+        { name: 'NECTAR_110', hex: '#fdba74', type: 'dis' },
+        { name: 'AQUA_10', hex: '#e0f2fe', type: 'ic' },
+        { name: 'CARMEN_55', hex: '#f43f5e', type: 'dis' },
+        { name: 'ZEN_10', hex: '#f1f5f9', type: 'ic' },
+        { name: 'MIST_25', hex: '#94a3b8', type: 'dis' },
+        { name: 'CANVAS_55', hex: '#fef3c7', type: 'ic' }
+    ];
+
+    const openModalBtn = document.getElementById('open-kartela-btn');
+    const modal = document.getElementById('kartela-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const colorGrid = document.getElementById('modal-color-grid');
+    const colorSearch = document.getElementById('color-search');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    let activeFilter = 'all';
+    let searchTerm = '';
+
+    function renderColors() {
+        colorGrid.innerHTML = '';
+        const filtered = colorList.filter(color => {
+            const matchesSearch = color.name.toLowerCase().includes(searchTerm.toLowerCase());
+            const matchesType = activeFilter === 'all' || color.type === activeFilter;
+            return matchesSearch && matchesType;
+        });
+
+        filtered.forEach(color => {
+            const item = document.createElement('div');
+            item.className = 'color-item';
+            item.innerHTML = `
+                <div class="swatch-preview" style="background-color: ${color.hex}"></div>
+                <span>${color.name}</span>
+                <div style="font-size:0.6rem; color:#9ca3af; margin-top:4px;">${color.type === 'ic' ? 'İç Cephe' : 'Dış Cephe'}</div>
+            `;
+            colorGrid.appendChild(item);
+        });
+    }
+
+    colorSearch.addEventListener('input', (e) => {
+        searchTerm = e.target.value;
+        renderColors();
+    });
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.style.background = 'rgba(255,255,255,0.05)';
+            });
+            btn.classList.add('active');
+            activeFilter = btn.getAttribute('data-type');
+            renderColors();
+        });
+    });
+
+    openModalBtn.onclick = () => {
+        modal.style.display = 'flex';
+        renderColors();
+    };
+    closeModalBtn.onclick = () => modal.style.display = 'none';
+
+    // --- UI GENEL MANTIĞI ---
+    window.onclick = (e) => { 
+        if(e.target == modal) modal.style.display = 'none'; 
+        if(e.target == chatModal) chatModal.style.display = 'none';
+    }
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    const navLinksItems = document.querySelectorAll('.nav-links a');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        const icon = mobileMenuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-xmark');
+    });
+
+    navLinksItems.forEach(item => {
+        item.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            mobileMenuBtn.querySelector('i').className = 'fa-solid fa-bars';
+        });
+    });
+
+    const navbar = document.getElementById('navbar');
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+        let current = '';
+        sections.forEach(section => {
+            if (pageYOffset >= (section.offsetTop - 200)) current = section.getAttribute('id');
+        });
+        navLinksItems.forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href')?.includes(current)) a.classList.add('active');
+        });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+        reveals.forEach(reveal => {
+            if (reveal.getBoundingClientRect().top < window.innerHeight - 150) reveal.classList.add('active');
+        });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    const swatches = document.querySelectorAll('.color-swatch');
+    const displayBox = document.getElementById('selected-color-box');
+    const displayName = document.getElementById('selected-color-name');
+    const displayHex = document.getElementById('selected-color-hex');
+
+    swatches.forEach(swatch => {
+        swatch.addEventListener('click', () => {
+            swatches.forEach(s => s.classList.remove('selected'));
+            swatch.classList.add('selected');
+            const hexColor = swatch.getAttribute('data-hex');
+            displayBox.style.backgroundColor = hexColor;
+            displayName.textContent = swatch.getAttribute('data-name');
+            displayHex.textContent = hexColor;
+        });
+    });
+</script>
+</body>
+</html>
